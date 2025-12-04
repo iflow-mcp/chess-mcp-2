@@ -1,6 +1,8 @@
+#!/usr/bin/env node
 import express from "express";
 import { Middleware } from "./lib/mcp";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { loadGame, saveGame } from "./lib/store";
 import { z } from "zod";
 import { Chess } from "chess.js";
@@ -129,8 +131,20 @@ function newServer() {
 	return server;
 }
 
-const app = express();
-app.use("/mcp", Middleware(newServer));
+// Check if running in stdio mode or HTTP mode
+const args = process.argv.slice(2);
+const isStdio = args.includes('--transport') && args.includes('stdio');
 
-console.log("Starting server on http://localhost:3000/mcp");
-app.listen(3000);
+if (isStdio) {
+	// Run as stdio MCP server
+	const server = newServer();
+	const transport = new StdioServerTransport();
+	server.connect(transport);
+} else {
+	// Run as HTTP server
+	const app = express();
+	app.use("/mcp", Middleware(newServer));
+
+	console.log("Starting server on http://localhost:3000/mcp");
+	app.listen(3000);
+}

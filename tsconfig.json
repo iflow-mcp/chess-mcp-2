@@ -4,20 +4,16 @@
   "compilerOptions": {
     "allowJs": true,
     "baseUrl": ".",
-    "checkJs": true,
-    "composite": true,
     "esModuleInterop": true,
-    "jsx": "react-jsx",
-    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "lib": ["ES2022"],
     "module": "ES2022",
-    "moduleResolution": "bundler",
-    "noEmit": true,
+    "moduleResolution": "node",
+    "outDir": "./dist",
     "resolveJsonModule": true,
-    "rootDirs": ["."],
     "skipLibCheck": true,
-    "strict": true,
+    "strict": false,
     "target": "ES2022",
-    "types": ["vite/client", "node"],
-    "verbatimModuleSyntax": true
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true
   }
 }

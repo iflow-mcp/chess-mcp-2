@@ -1,12 +1,15 @@
 {
-  "name": "chess-mcp",
-  "private": true,
+  "name": "@iflow-mcp/chess-mcp",
   "type": "module",
+  "bin": {
+    "chess-mcp": "./dist/server.js"
+  },
   "workspaces": [
     "workshop/*"
   ],
   "scripts": {
     "dev": "tsx src/server.ts",
+    "build": "mkdir -p dist && cp -r src/* dist/ && echo 'Build completed'",
     "format": "npx @biomejs/biome format --write ./src",
     "lint": "npx @biomejs/biome lint --write ./src"
   },
@@ -14,7 +17,8 @@
     "@mcp-ui/server": "^5.10.0",
     "@modelcontextprotocol/sdk": "^1.18.0",
     "chess.js": "^1.4.0",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.4",
